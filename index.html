@@ -54,39 +54,39 @@
     }
     .credit-title {
       display: inline-block;
-      font-size: 1.15rem;
+      font-size: 0.90rem;
       font-weight: 800;
-      letter-spacing: 0.05em;
-      color: #fde047;
+      letter-spacing: 0.04em;
+      color: #7dd3fc;
       white-space: nowrap;
-      padding: 0.2rem 0.75rem;
-      border-radius: 0.6rem;
-      background: rgba(250, 204, 21, 0.08);
-      border: 1px solid rgba(250, 204, 21, 0.35);
-      animation: creditBlinkGlow 1.1s ease-in-out infinite alternate, creditTitleMove 5s ease-in-out infinite alternate;
+      padding: 0.18rem 0.65rem;
+      border-radius: 0.55rem;
+      background: rgba(56, 189, 248, 0.10);
+      border: 1px solid rgba(125, 211, 252, 0.40);
+      animation: creditBlinkGlow 1.3s ease-in-out infinite alternate, creditTitleMove 5.5s ease-in-out infinite alternate;
     }
     @media (min-width: 768px) {
       .credit-title {
-        font-size: 1.35rem;
+        font-size: 1.05rem;
       }
     }
     @keyframes creditBlinkGlow {
       0% {
-        opacity: 0.45;
+        opacity: 0.55;
         transform: scale(0.98);
-        text-shadow: 0 0 6px rgba(250, 204, 21, 0.3);
-        box-shadow: 0 0 6px rgba(250, 204, 21, 0.15);
+        text-shadow: 0 0 5px rgba(56, 189, 248, 0.35);
+        box-shadow: 0 0 5px rgba(56, 189, 248, 0.15);
       }
       100% {
         opacity: 1;
-        transform: scale(1.02);
-        text-shadow: 0 0 18px rgba(250, 204, 21, 1), 0 0 32px rgba(34, 197, 94, 0.8);
-        box-shadow: 0 0 18px rgba(250, 204, 21, 0.45);
+        transform: scale(1.015);
+        text-shadow: 0 0 14px rgba(125, 211, 252, 0.95), 0 0 26px rgba(14, 165, 233, 0.7);
+        box-shadow: 0 0 14px rgba(56, 189, 248, 0.45);
       }
     }
     @keyframes creditTitleMove {
       0% { transform: translateX(0); }
-      100% { transform: translateX(18px); }
+      100% { transform: translateX(14px); }
     }
   </style>
 </head>
@@ -275,7 +275,7 @@
           <div class="overflow-hidden rounded-2xl border border-amber-500/40 bg-slate-900/90 shadow-lg">
             <div class="flex items-center justify-between border-b border-slate-800 px-4 py-2 text-xs font-bold text-amber-300">
               <span>مشهد تطبيقي: استخدام مطفأة البودرة الجافة (ABC)</span>
-              <span class="rounded bg-amber-500/20 px-2 py-0.5 text-[10px]">16:9</span>
+              <button type="button" data-clip-audio="vo_pass_2_aim.mp3" class="clip-vo-btn inline-flex items-center gap-1 rounded-md border border-sky-400/50 bg-sky-500/15 px-2.5 py-0.5 text-[11px] font-bold text-sky-200 transition hover:bg-sky-500/25">🔊 استمع</button>
             </div>
             <video class="slide-video aspect-video w-full object-cover" src="vid_pass_2_aim.mp4" poster="pass_2_aim.jpg" autoplay loop muted playsinline controls preload="metadata"></video>
           </div>
@@ -343,7 +343,7 @@
           <div class="overflow-hidden rounded-2xl border border-amber-500/40 bg-slate-900/90 shadow-lg">
             <div class="flex items-center justify-between border-b border-slate-800 px-4 py-2 text-xs font-bold text-amber-300">
               <span>مشهد تطبيقي: استخدام مطفأة الرغوة (AFFF)</span>
-              <span class="rounded bg-amber-500/20 px-2 py-0.5 text-[10px]">16:9</span>
+              <button type="button" data-clip-audio="vo_scene_foam.mp3" class="clip-vo-btn inline-flex items-center gap-1 rounded-md border border-sky-400/50 bg-sky-500/15 px-2.5 py-0.5 text-[11px] font-bold text-sky-200 transition hover:bg-sky-500/25">🔊 استمع</button>
             </div>
             <video class="slide-video aspect-video w-full object-cover" src="vid_scene_foam.mp4" poster="scene_foam.jpg" autoplay loop muted playsinline controls preload="metadata"></video>
           </div>
@@ -409,7 +409,7 @@
           <div class="overflow-hidden rounded-2xl border border-cyan-500/40 bg-slate-900/90 shadow-lg">
             <div class="flex items-center justify-between border-b border-slate-800 px-4 py-2 text-xs font-bold text-cyan-300">
               <span>مشهد تطبيقي: استخدام مطفأة CO2 للكهرباء</span>
-              <span class="rounded bg-cyan-500/20 px-2 py-0.5 text-[10px]">16:9</span>
+              <button type="button" data-clip-audio="vo_scene_co2.mp3" class="clip-vo-btn inline-flex items-center gap-1 rounded-md border border-sky-400/50 bg-sky-500/15 px-2.5 py-0.5 text-[11px] font-bold text-sky-200 transition hover:bg-sky-500/25">🔊 استمع</button>
             </div>
             <video class="slide-video aspect-video w-full object-cover" src="vid_scene_co2.mp4" poster="scene_co2.jpg" autoplay loop muted playsinline controls preload="metadata"></video>
           </div>
@@ -451,6 +451,10 @@
             <figcaption class="p-3 text-center">
               <div class="text-sm font-extrabold text-amber-300">1. اسحب مسمار الأمان (Pull)</div>
               <p class="mt-0.5 text-[11px] text-slate-300">اسحب مسمار الأمان واكسر ختم الرصاص.</p>
+            
+              <button type="button" data-clip-audio="vo_pass_1_pull.mp3" class="clip-vo-btn mt-2 inline-flex items-center gap-1.5 rounded-lg border border-sky-400/50 bg-sky-500/15 px-3 py-1 text-[11px] font-bold text-sky-200 transition hover:bg-sky-500/25">
+                <span>🔊</span><span>استمع لشرح هذا المقطع</span>
+              </button>
             </figcaption>
           </figure>
           <figure class="overflow-hidden rounded-xl border border-amber-500/35 bg-slate-950 shadow-lg">
@@ -458,6 +462,10 @@
             <figcaption class="p-3 text-center">
               <div class="text-sm font-extrabold text-amber-300">2. وجّه الفوهة نحو القاعدة (Aim)</div>
               <p class="mt-0.5 text-[11px] text-slate-300">وجّه الفوهة على أصل النار لا أعلى اللهب.</p>
+            
+              <button type="button" data-clip-audio="vo_pass_2_aim.mp3" class="clip-vo-btn mt-2 inline-flex items-center gap-1.5 rounded-lg border border-sky-400/50 bg-sky-500/15 px-3 py-1 text-[11px] font-bold text-sky-200 transition hover:bg-sky-500/25">
+                <span>🔊</span><span>استمع لشرح هذا المقطع</span>
+              </button>
             </figcaption>
           </figure>
           <figure class="overflow-hidden rounded-xl border border-amber-500/35 bg-slate-950 shadow-lg">
@@ -465,6 +473,10 @@
             <figcaption class="p-3 text-center">
               <div class="text-sm font-extrabold text-amber-300">3. اضغط على المقبض (Squeeze)</div>
               <p class="mt-0.5 text-[11px] text-slate-300">اضغط على مقبض التشغيل بثبات واستمرار.</p>
+            
+              <button type="button" data-clip-audio="vo_pass_3_squeeze.mp3" class="clip-vo-btn mt-2 inline-flex items-center gap-1.5 rounded-lg border border-sky-400/50 bg-sky-500/15 px-3 py-1 text-[11px] font-bold text-sky-200 transition hover:bg-sky-500/25">
+                <span>🔊</span><span>استمع لشرح هذا المقطع</span>
+              </button>
             </figcaption>
           </figure>
           <figure class="overflow-hidden rounded-xl border border-amber-500/35 bg-slate-950 shadow-lg">
@@ -472,6 +484,10 @@
             <figcaption class="p-3 text-center">
               <div class="text-sm font-extrabold text-amber-300">4. حرّك وامسح يميناً ويساراً (Sweep)</div>
               <p class="mt-0.5 text-[11px] text-slate-300">امسح قاعدة النار يميناً ويساراً حتى تخمد بالكامل.</p>
+            
+              <button type="button" data-clip-audio="vo_pass_4_sweep.mp3" class="clip-vo-btn mt-2 inline-flex items-center gap-1.5 rounded-lg border border-sky-400/50 bg-sky-500/15 px-3 py-1 text-[11px] font-bold text-sky-200 transition hover:bg-sky-500/25">
+                <span>🔊</span><span>استمع لشرح هذا المقطع</span>
+              </button>
             </figcaption>
           </figure>
         </div>
@@ -491,6 +507,9 @@
             <p class="mt-1.5 text-xs leading-relaxed text-slate-300">
               تُوجّه الرغوة إلى <strong>الجدار الداخلي للحاوية</strong> أو الحافة الخلفية لتنساب بلطف وتغطي سطح الوقود بطبقة عازلة تقطع الأكسجين دون تطاير اللهب.
             </p>
+            <button type="button" data-clip-audio="vo_scene_foam.mp3" class="clip-vo-btn mt-2.5 inline-flex items-center gap-1.5 rounded-lg border border-sky-400/50 bg-sky-500/15 px-3 py-1.5 text-[11px] font-bold text-sky-200 transition hover:bg-sky-500/25">
+              <span>🔊</span><span>استمع لشرح هذا المقطع</span>
+            </button>
           </div>
         </article>
 
@@ -506,6 +525,9 @@
             <p class="mt-1.5 text-xs leading-relaxed text-slate-300">
               يمسك الموظف <strong>المقبض العازل فقط</strong> (دون لمس البوق الأسود لتجنب عضة الصقيع) ويوجّه الغاز البارد نحو قاعدة حريق اللوحة الكهربائية، ثم يهوّي الغرفة بعد الإطفاء.
             </p>
+            <button type="button" data-clip-audio="vo_scene_co2.mp3" class="clip-vo-btn mt-2.5 inline-flex items-center gap-1.5 rounded-lg border border-sky-400/50 bg-sky-500/15 px-3 py-1.5 text-[11px] font-bold text-sky-200 transition hover:bg-sky-500/25">
+              <span>🔊</span><span>استمع لشرح هذا المقطع</span>
+            </button>
           </div>
         </article>
       </div>
@@ -784,6 +806,65 @@
           narratorAudio.play().then(() => setPlayingState(true)).catch(() => {});
         });
       }
+
+      // === Per-video short Iraqi Arabic voiceover controller ===
+      const clipAudio = new Audio();
+      let activeClipBtn = null;
+
+      function resetClipBtns() {
+        document.querySelectorAll('.clip-vo-btn').forEach(b => {
+          b.classList.remove('bg-emerald-600/40', 'border-emerald-400');
+          const spans = b.querySelectorAll('span');
+          if (spans.length === 2) spans[1].textContent = 'استمع لشرح هذا المقطع';
+          else b.textContent = '🔊 استمع';
+        });
+      }
+
+      document.querySelectorAll('.clip-vo-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const src = btn.dataset.clipAudio;
+          // Pause main narrator so two voices never overlap
+          if (!narratorAudio.paused) {
+            narratorAudio.pause();
+            setPlayingState(false);
+          }
+          // Toggle off if same clip is playing
+          if (activeClipBtn === btn && !clipAudio.paused) {
+            clipAudio.pause();
+            resetClipBtns();
+            activeClipBtn = null;
+            return;
+          }
+          resetClipBtns();
+          activeClipBtn = btn;
+          clipAudio.src = src;
+          clipAudio.currentTime = 0;
+          // Restart the video in the same card cleanly for perfect sync
+          const card = btn.closest('figure, article, div.overflow-hidden');
+          const vid = card ? card.querySelector('video') : null;
+          if (vid) {
+            vid.currentTime = 0;
+            vid.muted = true;
+            vid.play().catch(() => {});
+          }
+          btn.classList.add('bg-emerald-600/40', 'border-emerald-400');
+          const spans = btn.querySelectorAll('span');
+          if (spans.length === 2) spans[1].textContent = 'إيقاف الشرح';
+          else btn.textContent = '⏸ إيقاف';
+          clipAudio.play().catch(() => {});
+        });
+      });
+
+      clipAudio.addEventListener('ended', () => {
+        resetClipBtns();
+        activeClipBtn = null;
+      });
+
+      // Pause clip audio whenever user starts main narrator or switches slides
+      audioPlayBtn.addEventListener('click', () => {
+        if (!clipAudio.paused) { clipAudio.pause(); resetClipBtns(); activeClipBtn = null; }
+      });
+
       renderQuiz();
             });
             optsWrap.appendChild(btn);
