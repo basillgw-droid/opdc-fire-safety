@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>العرض التدريبي لمطافئ الحريق — شعبة السلامة والإطفاء | OPDC فرع البصرة</title>
+  <title>شركة توزيع المنتجات النفطية — فرع البصرة (OPDC) | شعبة السلامة والإطفاء</title>
   <script src="https://cdn.tailwindcss.com/3.4.17"></script>
   <style>
     @import url('https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&display=swap');
@@ -45,6 +45,13 @@
     .lightbox-open {
       display: flex !important;
     }
+    .kb-scene img {
+      animation: kenBurns 12s ease-in-out infinite alternate;
+    }
+    @keyframes kenBurns {
+      0% { transform: scale(1); }
+      100% { transform: scale(1.06); }
+    }
   </style>
 </head>
 <body class="antialiased selection:bg-amber-500/30">
@@ -67,7 +74,7 @@
           <span id="autoplayLabel" class="hidden sm:inline">تشغيل العرض</span>
         </button>
         <div class="hidden sm:flex items-center gap-1 rounded-xl border border-slate-700 bg-slate-900/90 px-2.5 py-1.5 text-xs text-slate-300">
-          <span id="slideCounter">1 / 5</span>
+          <span id="slideCounter">1 / 6</span>
         </div>
       </div>
     </div>
@@ -79,7 +86,8 @@
         <button type="button" data-slide="1" class="nav-pill rounded-lg px-3 py-1.5 text-xs font-bold transition bg-slate-900/80 text-slate-300 border border-slate-700 hover:text-white">2. البودرة الجافة (ABC)</button>
         <button type="button" data-slide="2" class="nav-pill rounded-lg px-3 py-1.5 text-xs font-bold transition bg-slate-900/80 text-slate-300 border border-slate-700 hover:text-white">3. الرغوة (AFFF)</button>
         <button type="button" data-slide="3" class="nav-pill rounded-lg px-3 py-1.5 text-xs font-bold transition bg-slate-900/80 text-slate-300 border border-slate-700 hover:text-white">4. ثاني أكسيد الكربون (CO2)</button>
-        <button type="button" data-slide="4" class="nav-pill rounded-lg px-3 py-1.5 text-xs font-bold transition bg-slate-900/80 text-slate-300 border border-slate-700 hover:text-white">5. اختبار سريع</button>
+        <button type="button" data-slide="4" class="nav-pill rounded-lg px-3 py-1.5 text-xs font-bold transition bg-slate-900/80 text-slate-300 border border-slate-700 hover:text-white">5. الشرح العملي الفيديوي التوضيحي</button>
+        <button type="button" data-slide="5" class="nav-pill rounded-lg px-3 py-1.5 text-xs font-bold transition bg-slate-900/80 text-slate-300 border border-slate-700 hover:text-white">6. اختبار سريع</button>
       </div>
     </nav>
 
@@ -173,10 +181,10 @@
     <section data-slide-panel="1" class="slide-panel">
       <div class="grid gap-6 lg:grid-cols-12">
         <div class="lg:col-span-5">
-          <div class="poster-frame overflow-hidden rounded-2xl border border-slate-700/80 bg-slate-950 shadow-2xl cursor-zoom-in" data-zoom="poster_powder.jpg" data-zoom-title="مطفأة البودرة الجافة (ABC)">
-            <img src="poster_powder.jpg" alt="بوستر مطفأة البودرة الجافة" class="w-full h-auto object-contain" />
+          <div class="overflow-hidden rounded-2xl border border-amber-500/40 bg-slate-950 shadow-2xl">
+            <video class="slide-video w-full h-auto object-contain" src="vid_poster_powder.mp4" poster="poster_powder.jpg" autoplay loop muted playsinline controls preload="metadata"></video>
           </div>
-          <p class="mt-2 text-center text-xs text-slate-400">اضغط على الصورة للتكبير أثناء الشرح</p>
+          <p class="mt-2 text-center text-xs text-amber-300/90">فيديو ثلاثي الأبعاد متزامن مع الشرح • يمكنك التكبير من أدوات الفيديو</p>
         </div>
 
         <div class="lg:col-span-7 flex flex-col gap-4">
@@ -233,10 +241,10 @@
     <section data-slide-panel="2" class="slide-panel">
       <div class="grid gap-6 lg:grid-cols-12">
         <div class="lg:col-span-5">
-          <div class="poster-frame overflow-hidden rounded-2xl border border-slate-700/80 bg-slate-950 shadow-2xl cursor-zoom-in" data-zoom="poster_foam.jpg" data-zoom-title="مطفأة الرغوة (AFFF)">
-            <img src="poster_foam.jpg" alt="بوستر مطفأة الرغوة" class="w-full h-auto object-contain" />
+          <div class="overflow-hidden rounded-2xl border border-amber-500/40 bg-slate-950 shadow-2xl">
+            <video class="slide-video w-full h-auto object-contain" src="vid_poster_foam.mp4" poster="poster_foam.jpg" autoplay loop muted playsinline controls preload="metadata"></video>
           </div>
-          <p class="mt-2 text-center text-xs text-slate-400">اضغط على الصورة للتكبير أثناء الشرح</p>
+          <p class="mt-2 text-center text-xs text-amber-300/90">فيديو ثلاثي الأبعاد متزامن مع الشرح • يمكنك التكبير من أدوات الفيديو</p>
         </div>
 
         <div class="lg:col-span-7 flex flex-col gap-4">
@@ -294,10 +302,10 @@
     <section data-slide-panel="3" class="slide-panel">
       <div class="grid gap-6 lg:grid-cols-12">
         <div class="lg:col-span-5">
-          <div class="poster-frame overflow-hidden rounded-2xl border border-slate-700/80 bg-slate-950 shadow-2xl cursor-zoom-in" data-zoom="poster_co2.jpg" data-zoom-title="مطفأة ثاني أكسيد الكربون (CO2)">
-            <img src="poster_co2.jpg" alt="بوستر مطفأة CO2" class="w-full h-auto object-contain" />
+          <div class="overflow-hidden rounded-2xl border border-cyan-500/40 bg-slate-950 shadow-2xl">
+            <video class="slide-video w-full h-auto object-contain" src="vid_poster_co2.mp4" poster="poster_co2.jpg" autoplay loop muted playsinline controls preload="metadata"></video>
           </div>
-          <p class="mt-2 text-center text-xs text-slate-400">اضغط على الصورة للتكبير أثناء الشرح</p>
+          <p class="mt-2 text-center text-xs text-cyan-300/90">فيديو ثلاثي الأبعاد متزامن مع الشرح • يمكنك التكبير من أدوات الفيديو</p>
         </div>
 
         <div class="lg:col-span-7 flex flex-col gap-4">
@@ -349,8 +357,99 @@
       </div>
     </section>
 
-    <!-- SLIDE 4: Quick Interactive Quiz -->
+    <!-- SLIDE 4: Practical Animated Scenes -->
     <section data-slide-panel="4" class="slide-panel">
+      <div class="mb-5 rounded-2xl border border-emerald-500/40 bg-slate-900/85 p-5 shadow-xl">
+        <div class="flex flex-wrap items-center justify-between gap-3">
+          <div>
+            <span class="inline-flex items-center gap-1.5 rounded-full border border-amber-400/40 bg-amber-500/15 px-3 py-0.5 text-xs font-bold text-amber-200">
+              مشاهد تمثيلية ثلاثية الأبعاد
+            </span>
+            <h2 class="mt-2 text-2xl font-extrabold text-white">الشرح العملي الفيديوي التوضيحي</h2>
+            <p class="mt-1 text-xs leading-relaxed text-slate-300">
+              تطبيق ميداني عبر شخصية موظف سلامة من شركة توزيع المنتجات النفطية يوضح خطوات الاستخدام الصحيح لكل نوع مطفأة. اضغط على أي مشهد لتكبيره.
+            </p>
+          </div>
+          <button type="button" id="playPracticalWithAudioBtn" class="rounded-xl bg-emerald-600 px-4 py-2.5 text-xs font-extrabold text-white shadow transition hover:bg-emerald-500">
+            ▶ تشغيل مع الشرح الصوتي
+          </button>
+        </div>
+      </div>
+
+      <!-- Dry Powder PASS 4-step animated sequence -->
+      <div class="mb-6 rounded-2xl border border-slate-700/80 bg-slate-900/80 p-5">
+        <div class="mb-4 flex flex-wrap items-center justify-between gap-2">
+          <h3 class="text-lg font-extrabold text-white">أولاً: مطفأة البودرة الجافة (ABC) — خطوات PASS الأربعة</h3>
+          <span class="rounded-md bg-blue-500/20 px-2.5 py-0.5 text-xs font-bold text-blue-300">اسحب • وجّه • اضغط • حرّك</span>
+        </div>
+        <div class="grid gap-4 sm:grid-cols-2">
+          <figure class="overflow-hidden rounded-xl border border-amber-500/35 bg-slate-950 shadow-lg">
+            <video class="slide-video aspect-video w-full object-cover" src="vid_pass_1_pull.mp4" poster="pass_1_pull.jpg" autoplay loop muted playsinline controls preload="metadata"></video>
+            <figcaption class="p-3 text-center">
+              <div class="text-sm font-extrabold text-amber-300">1. اسحب مسمار الأمان (Pull)</div>
+              <p class="mt-0.5 text-[11px] text-slate-300">اسحب مسمار الأمان واكسر ختم الرصاص.</p>
+            </figcaption>
+          </figure>
+          <figure class="overflow-hidden rounded-xl border border-amber-500/35 bg-slate-950 shadow-lg">
+            <video class="slide-video aspect-video w-full object-cover" src="vid_pass_2_aim.mp4" poster="pass_2_aim.jpg" autoplay loop muted playsinline controls preload="metadata"></video>
+            <figcaption class="p-3 text-center">
+              <div class="text-sm font-extrabold text-amber-300">2. وجّه الفوهة نحو القاعدة (Aim)</div>
+              <p class="mt-0.5 text-[11px] text-slate-300">وجّه الفوهة على أصل النار لا أعلى اللهب.</p>
+            </figcaption>
+          </figure>
+          <figure class="overflow-hidden rounded-xl border border-amber-500/35 bg-slate-950 shadow-lg">
+            <video class="slide-video aspect-video w-full object-cover" src="vid_pass_3_squeeze.mp4" poster="pass_3_squeeze.jpg" autoplay loop muted playsinline controls preload="metadata"></video>
+            <figcaption class="p-3 text-center">
+              <div class="text-sm font-extrabold text-amber-300">3. اضغط على المقبض (Squeeze)</div>
+              <p class="mt-0.5 text-[11px] text-slate-300">اضغط على مقبض التشغيل بثبات واستمرار.</p>
+            </figcaption>
+          </figure>
+          <figure class="overflow-hidden rounded-xl border border-amber-500/35 bg-slate-950 shadow-lg">
+            <video class="slide-video aspect-video w-full object-cover" src="vid_pass_4_sweep.mp4" poster="pass_4_sweep.jpg" autoplay loop muted playsinline controls preload="metadata"></video>
+            <figcaption class="p-3 text-center">
+              <div class="text-sm font-extrabold text-amber-300">4. حرّك وامسح يميناً ويساراً (Sweep)</div>
+              <p class="mt-0.5 text-[11px] text-slate-300">امسح قاعدة النار يميناً ويساراً حتى تخمد بالكامل.</p>
+            </figcaption>
+          </figure>
+        </div>
+      </div>
+
+      <!-- Foam & CO2 wide 16:9 practical scenes -->
+      <div class="grid gap-5 lg:grid-cols-2">
+        <article class="overflow-hidden rounded-2xl border border-amber-500/40 bg-slate-900/85 shadow-xl">
+          <div class="overflow-hidden bg-slate-950">
+            <video class="slide-video aspect-video w-full object-cover" src="vid_scene_foam.mp4" poster="scene_foam.jpg" autoplay loop muted playsinline controls preload="metadata"></video>
+          </div>
+          <div class="p-4">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <h3 class="text-base font-extrabold text-white">ثانياً: مطفأة الرغوة (AFFF)</h3>
+              <span class="rounded-md bg-red-500/20 px-2 py-0.5 text-[11px] font-bold text-red-300">ممنوع للكهرباء</span>
+            </div>
+            <p class="mt-1.5 text-xs leading-relaxed text-slate-300">
+              تُوجّه الرغوة إلى <strong>الجدار الداخلي للحاوية</strong> أو الحافة الخلفية لتنساب بلطف وتغطي سطح الوقود بطبقة عازلة تقطع الأكسجين دون تطاير اللهب.
+            </p>
+          </div>
+        </article>
+
+        <article class="overflow-hidden rounded-2xl border border-cyan-500/40 bg-slate-900/85 shadow-xl">
+          <div class="overflow-hidden bg-slate-950">
+            <video class="slide-video aspect-video w-full object-cover" src="vid_scene_co2.mp4" poster="scene_co2.jpg" autoplay loop muted playsinline controls preload="metadata"></video>
+          </div>
+          <div class="p-4">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <h3 class="text-base font-extrabold text-white">ثالثاً: مطفأة ثاني أكسيد الكربون (CO2)</h3>
+              <span class="rounded-md bg-cyan-500/20 px-2 py-0.5 text-[11px] font-bold text-cyan-200">المقبض العازل فقط</span>
+            </div>
+            <p class="mt-1.5 text-xs leading-relaxed text-slate-300">
+              يمسك الموظف <strong>المقبض العازل فقط</strong> (دون لمس البوق الأسود لتجنب عضة الصقيع) ويوجّه الغاز البارد نحو قاعدة حريق اللوحة الكهربائية، ثم يهوّي الغرفة بعد الإطفاء.
+            </p>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- SLIDE 5: Quick Interactive Quiz -->
+    <section data-slide-panel="5" class="slide-panel">
       <div class="mx-auto max-w-3xl rounded-2xl border border-slate-700/80 bg-slate-900/85 p-6 shadow-2xl">
         <div class="mb-5 flex flex-wrap items-center justify-between gap-2">
           <div>
@@ -407,7 +506,7 @@
 
   <script>
     (function () {
-      const totalSlides = 5;
+      const totalSlides = 6;
       let currentSlide = 0;
       let autoplayTimer = null;
       let progressTimer = null;
@@ -424,6 +523,19 @@
       const autoplayLabel = document.getElementById('autoplayLabel');
       const progressBar = document.getElementById('progressBar');
 
+      
+      function syncSlideVideos() {
+        panels.forEach((p, idx) => {
+          p.querySelectorAll('video.slide-video').forEach(v => {
+            if (idx === currentSlide) {
+              v.muted = true;
+              v.play().catch(() => {});
+            } else {
+              v.pause();
+            }
+          });
+        });
+      }
       function showSlide(index) {
         currentSlide = Math.max(0, Math.min(totalSlides - 1, index));
         panels.forEach((p, idx) => p.classList.toggle('active', idx === currentSlide));
@@ -438,6 +550,7 @@
         nextBtn.disabled = currentSlide === totalSlides - 1;
         slideCounter.textContent = (currentSlide + 1) + ' / ' + totalSlides;
         resetProgress();
+        syncSlideVideos();
         window.scrollTo({ top: 0, behavior: 'smooth' });
       }
 
@@ -600,7 +713,16 @@
             btn.className = cls;
             btn.addEventListener('click', () => {
               answers[idx] = optIdx;
-              renderQuiz();
+        
+      const playPracticalWithAudioBtn = document.getElementById('playPracticalWithAudioBtn');
+      if (playPracticalWithAudioBtn) {
+        playPracticalWithAudioBtn.addEventListener('click', () => {
+          syncToggle.checked = false;
+          narratorAudio.currentTime = 26;
+          narratorAudio.play().then(() => setPlayingState(true)).catch(() => {});
+        });
+      }
+      renderQuiz();
             });
             optsWrap.appendChild(btn);
           });
@@ -638,7 +760,7 @@
       const audioMuteBtn = document.getElementById('audioMuteBtn');
       const syncToggle = document.getElementById('syncToggle');
 
-      const slideTimestamps = [0, 26, 100, 160, 227];
+      const slideTimestamps = [0, 26, 100, 160, 26, 227];
 
       function fmtTime(sec) {
         if (!isFinite(sec) || sec < 0) sec = 0;
@@ -648,7 +770,7 @@
       }
 
       function slideForTime(t) {
-        if (t >= 227) return 4;
+        if (t >= 227) return 5;
         if (t >= 160) return 3;
         if (t >= 100) return 2;
         if (t >= 26) return 1;
@@ -677,6 +799,7 @@
             prevBtn.disabled = currentSlide === 0;
             nextBtn.disabled = currentSlide === totalSlides - 1;
             slideCounter.textContent = (currentSlide + 1) + ' / ' + totalSlides;
+            syncSlideVideos();
           }
         }
       }
@@ -705,7 +828,7 @@
       narratorAudio.addEventListener('loadedmetadata', updateAudioUI);
       narratorAudio.addEventListener('ended', () => {
         setPlayingState(false);
-        showSlide(4);
+        showSlide(5);
       });
 
       audioSeek.addEventListener('input', () => {
