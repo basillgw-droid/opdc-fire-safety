@@ -634,6 +634,11 @@
         nextBtn.disabled = currentSlide === totalSlides - 1;
         slideCounter.textContent = (currentSlide + 1) + ' / ' + totalSlides;
         resetProgress();
+        if (typeof clipAudio !== 'undefined' && !clipAudio.paused) {
+          clipAudio.pause();
+          if (typeof resetClipBtns === 'function') resetClipBtns();
+          activeClipBtn = null;
+        }
         syncSlideVideos();
         window.scrollTo({ top: 0, behavior: 'smooth' });
       }
@@ -798,73 +803,6 @@
             btn.addEventListener('click', () => {
               answers[idx] = optIdx;
         
-      const playPracticalWithAudioBtn = document.getElementById('playPracticalWithAudioBtn');
-      if (playPracticalWithAudioBtn) {
-        playPracticalWithAudioBtn.addEventListener('click', () => {
-          syncToggle.checked = false;
-          narratorAudio.currentTime = 26;
-          narratorAudio.play().then(() => setPlayingState(true)).catch(() => {});
-        });
-      }
-
-      // === Per-video short Iraqi Arabic voiceover controller ===
-      const clipAudio = new Audio();
-      let activeClipBtn = null;
-
-      function resetClipBtns() {
-        document.querySelectorAll('.clip-vo-btn').forEach(b => {
-          b.classList.remove('bg-emerald-600/40', 'border-emerald-400');
-          const spans = b.querySelectorAll('span');
-          if (spans.length === 2) spans[1].textContent = 'استمع لشرح هذا المقطع';
-          else b.textContent = '🔊 استمع';
-        });
-      }
-
-      document.querySelectorAll('.clip-vo-btn').forEach(btn => {
-        btn.addEventListener('click', () => {
-          const src = btn.dataset.clipAudio;
-          // Pause main narrator so two voices never overlap
-          if (!narratorAudio.paused) {
-            narratorAudio.pause();
-            setPlayingState(false);
-          }
-          // Toggle off if same clip is playing
-          if (activeClipBtn === btn && !clipAudio.paused) {
-            clipAudio.pause();
-            resetClipBtns();
-            activeClipBtn = null;
-            return;
-          }
-          resetClipBtns();
-          activeClipBtn = btn;
-          clipAudio.src = src;
-          clipAudio.currentTime = 0;
-          // Restart the video in the same card cleanly for perfect sync
-          const card = btn.closest('figure, article, div.overflow-hidden');
-          const vid = card ? card.querySelector('video') : null;
-          if (vid) {
-            vid.currentTime = 0;
-            vid.muted = true;
-            vid.play().catch(() => {});
-          }
-          btn.classList.add('bg-emerald-600/40', 'border-emerald-400');
-          const spans = btn.querySelectorAll('span');
-          if (spans.length === 2) spans[1].textContent = 'إيقاف الشرح';
-          else btn.textContent = '⏸ إيقاف';
-          clipAudio.play().catch(() => {});
-        });
-      });
-
-      clipAudio.addEventListener('ended', () => {
-        resetClipBtns();
-        activeClipBtn = null;
-      });
-
-      // Pause clip audio whenever user starts main narrator or switches slides
-      audioPlayBtn.addEventListener('click', () => {
-        if (!clipAudio.paused) { clipAudio.pause(); resetClipBtns(); activeClipBtn = null; }
-      });
-
       renderQuiz();
             });
             optsWrap.appendChild(btn);
@@ -997,6 +935,74 @@
       const newAutoplayBtn = autoplayBtn.cloneNode(true);
       autoplayBtn.parentNode.replaceChild(newAutoplayBtn, autoplayBtn);
       newAutoplayBtn.addEventListener('click', toggleAudio);
+
+
+      const playPracticalWithAudioBtn = document.getElementById('playPracticalWithAudioBtn');
+      if (playPracticalWithAudioBtn) {
+        playPracticalWithAudioBtn.addEventListener('click', () => {
+          syncToggle.checked = false;
+          narratorAudio.currentTime = 26;
+          narratorAudio.play().then(() => setPlayingState(true)).catch(() => {});
+        });
+      }
+
+      // === Per-video short Iraqi Arabic voiceover controller ===
+      const clipAudio = new Audio();
+      let activeClipBtn = null;
+
+      function resetClipBtns() {
+        document.querySelectorAll('.clip-vo-btn').forEach(b => {
+          b.classList.remove('bg-emerald-600/40', 'border-emerald-400');
+          const spans = b.querySelectorAll('span');
+          if (spans.length === 2) spans[1].textContent = 'استمع لشرح هذا المقطع';
+          else b.textContent = '🔊 استمع';
+        });
+      }
+
+      document.querySelectorAll('.clip-vo-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const src = btn.dataset.clipAudio;
+          // Pause main narrator so two voices never overlap
+          if (!narratorAudio.paused) {
+            narratorAudio.pause();
+            setPlayingState(false);
+          }
+          // Toggle off if same clip is playing
+          if (activeClipBtn === btn && !clipAudio.paused) {
+            clipAudio.pause();
+            resetClipBtns();
+            activeClipBtn = null;
+            return;
+          }
+          resetClipBtns();
+          activeClipBtn = btn;
+          clipAudio.src = src;
+          clipAudio.currentTime = 0;
+          // Restart the video in the same card cleanly for perfect sync
+          const card = btn.closest('figure, article, div.overflow-hidden');
+          const vid = card ? card.querySelector('video') : null;
+          if (vid) {
+            vid.currentTime = 0;
+            vid.muted = true;
+            vid.play().catch(() => {});
+          }
+          btn.classList.add('bg-emerald-600/40', 'border-emerald-400');
+          const spans = btn.querySelectorAll('span');
+          if (spans.length === 2) spans[1].textContent = 'إيقاف الشرح';
+          else btn.textContent = '⏸ إيقاف';
+          clipAudio.play().catch(() => {});
+        });
+      });
+
+      clipAudio.addEventListener('ended', () => {
+        resetClipBtns();
+        activeClipBtn = null;
+      });
+
+      // Pause clip audio whenever user starts main narrator or switches slides
+      audioPlayBtn.addEventListener('click', () => {
+        if (!clipAudio.paused) { clipAudio.pause(); resetClipBtns(); activeClipBtn = null; }
+      });
 
       renderQuiz();
       showSlide(0);
