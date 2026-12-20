@@ -52,24 +52,56 @@
       0% { transform: scale(1); }
       100% { transform: scale(1.06); }
     }
+    .credit-strip {
+      overflow: hidden;
+      background: linear-gradient(90deg, #090e1a 0%, #111c33 50%, #090e1a 100%);
+    }
+    .credit-title {
+      display: inline-block;
+      font-size: 0.95rem;
+      font-weight: 800;
+      letter-spacing: 0.04em;
+      color: #fde047;
+      white-space: nowrap;
+      animation: creditGlow 1.6s ease-in-out infinite alternate, creditSlide 7s ease-in-out infinite alternate;
+    }
+    @media (min-width: 640px) {
+      .credit-title {
+        font-size: 1.1rem;
+      }
+    }
+    @keyframes creditGlow {
+      0% {
+        opacity: 0.65;
+        text-shadow: 0 0 6px rgba(250, 204, 21, 0.35);
+      }
+      100% {
+        opacity: 1;
+        text-shadow: 0 0 16px rgba(250, 204, 21, 0.95), 0 0 28px rgba(34, 197, 94, 0.55);
+      }
+    }
+    @keyframes creditSlide {
+      0% { transform: translateX(0); }
+      100% { transform: translateX(-28px); }
+    }
   </style>
 </head>
 <body class="antialiased selection:bg-amber-500/30">
 
   <!-- Top Header -->
   <header class="sticky top-0 z-30 border-b border-slate-700/70 bg-slate-950/85 backdrop-blur-md">
-    <div class="border-b border-slate-800/70 bg-slate-950 px-4 py-1">
-      <div class="mx-auto flex max-w-7xl justify-start">
-        <span class="text-[11px] font-bold tracking-wide text-amber-300/95" dir="ltr">Direct by Programmer Basil Naji</span>
-      </div>
-    </div>
     <div class="mx-auto flex max-w-7xl items-center justify-between gap-3 px-4 py-3">
-      <div class="flex items-center gap-3 min-w-0">
+      <div class="flex flex-1 items-center gap-3 min-w-0">
         <img src="logo.png" alt="شعار OPDC" class="h-11 w-11 shrink-0 rounded-full bg-white/95 p-0.5 object-contain shadow" />
         <div class="min-w-0">
           <h1 class="truncate text-sm font-extrabold text-white sm:text-base">شركة توزيع المنتجات النفطية • فرع البصرة (OPDC)</h1>
           <p class="truncate text-xs text-amber-300/90">شعبة السلامة والإطفاء — مطافئ الحريق</p>
         </div>
+      </div>
+
+      <!-- Glowing animated credit directly opposite company name -->
+      <div class="hidden lg:flex items-center justify-center overflow-hidden px-3" dir="ltr">
+        <span class="credit-title">Direct by Programmer Basil Naji</span>
       </div>
 
       <!-- Controls -->
@@ -84,6 +116,10 @@
       </div>
     </div>
 
+    <!-- Mobile credit opposite title -->
+    <div class="flex lg:hidden justify-end px-4 pb-1.5" dir="ltr">
+      <span class="credit-title" style="font-size:0.82rem;">Direct by Programmer Basil Naji</span>
+    </div>
     <!-- Step Navigation Bar -->
     <nav class="mx-auto max-w-7xl overflow-x-auto px-4 pb-2.5">
       <div class="flex min-w-max items-center gap-1.5" role="tablist">
