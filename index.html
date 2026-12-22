@@ -19,14 +19,46 @@
     .opdc-bg-green { background-color: #15803d; }
     .slide-panel {
       display: none;
-      animation: fadeSlide 0.45s cubic-bezier(0.22, 1, 0.36, 1) forwards;
     }
     .slide-panel.active {
       display: block;
+      animation: smoothFilterEnter 0.72s cubic-bezier(0.22, 1, 0.36, 1) forwards;
     }
-    @keyframes fadeSlide {
-      from { opacity: 0; transform: translateY(14px) scale(0.99); }
-      to { opacity: 1; transform: translateY(0) scale(1); }
+    @keyframes smoothFilterEnter {
+      0% {
+        opacity: 0;
+        filter: blur(8px) brightness(1.18);
+        transform: translateY(10px) scale(0.985);
+      }
+      100% {
+        opacity: 1;
+        filter: blur(0px) brightness(1);
+        transform: translateY(0) scale(1);
+      }
+    }
+    #stepToast {
+      position: fixed;
+      top: 18px;
+      left: 50%;
+      transform: translateX(-50%) translateY(-16px);
+      z-index: 60;
+      pointer-events: none;
+      opacity: 0;
+      transition: opacity 0.35s ease, transform 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+      background: rgba(15, 23, 42, 0.94);
+      border: 1.5px solid rgba(251, 191, 36, 0.75);
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.55), 0 0 22px rgba(251, 191, 36, 0.35);
+      backdrop-filter: blur(8px);
+      border-radius: 9999px;
+      padding: 0.45rem 1.25rem;
+      font-size: 0.9rem;
+      font-weight: 800;
+      color: #fde68a;
+      white-space: nowrap;
+    }
+    #stepToast.show {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0);
     }
     .poster-frame img {
       transition: transform 0.55s ease;
@@ -366,6 +398,7 @@
   </style>
 </head>
 <body class="antialiased selection:bg-amber-500/30">
+  <div id="stepToast" role="status" aria-live="polite"></div>
 
   <!-- Top Header -->
   <header class="relative z-20 border-b border-slate-700/70 bg-slate-950/95">
@@ -537,12 +570,12 @@
               <div class="rounded-xl border border-slate-700/60 bg-slate-950/60 p-3"><strong class="text-amber-300">مقياس الضغط:</strong> يوضح جاهزية الغاز الدافع؛ يجب أن يكون المؤشر داخل المنطقة الخضراء.</div>
               <div class="rounded-xl border border-slate-700/60 bg-slate-950/60 p-3"><strong class="text-amber-300">مسمار الأمان وختم الرصاص:</strong> يمنعان التفريغ العرضي ويثبتان عدم استخدام المطفأة مسبقاً.</div>
               <div class="rounded-xl border border-slate-700/60 bg-slate-950/60 p-3"><strong class="text-amber-300">أنبوب السحب الداخلي:</strong> ينقل البودرة الكيميائية الجافة من قاع الأسطوانة نحو الصمام عند الضغط.</div>
-              <div class="rounded-xl border border-slate-700/60 bg-slate-950/60 p-3"><strong class="text-amber-300">الخرطوم والفوهة:</strong> يوجّهان سحابة البودرة بدقة نحو قاعدة اللهب من مسافة آمنة.</div>
+              <div class="rounded-xl border border-slate-700/60 bg-slate-950/60 p-3"><strong class="text-amber-300">الخرطوم والفوها:</strong> يوجّهان سحابة البودرة بدقة نحو قاعدة اللهب من مسافة آمنة.</div>
             </div>
 
             <div data-tab-panel="powder-mount" class="tab-panel hidden space-y-2.5 text-sm text-slate-200">
               <ul class="space-y-2 list-disc pr-5">
-                <li>إحكام شد الخرطوم في الصمام والتأكد من خلو الفوهة من الأتربة أو الانسداد.</li>
+                <li>إحكام شد الخرطوم في الصمام والتأكد من خلو الفوها من الأتربة أو الانسداد.</li>
                 <li>تثبيت المطفأة على الحامل الجداري في مكان ظاهر يسهل الوصول إليه بعيداً عن الشمس المباشرة ومصادر الحرارة.</li>
                 <li>الارتفاع المناسب لمقبض الحمل نحو 1 إلى 1.2 متر عن مستوى الأرض.</li>
                 <li>رج الأسطوانة بلطف أثناء الفحص الدوري لمنع تكتل البودرة في القاع.</li>
@@ -551,7 +584,7 @@
 
             <div data-tab-panel="powder-pass" class="tab-panel hidden grid gap-2.5 sm:grid-cols-2 text-sm">
               <div class="rounded-xl border border-slate-700/70 bg-slate-950/70 p-3"><span class="text-amber-300 font-extrabold">1. اسحب (Pull)</span><p class="mt-1 text-xs text-slate-300">اسحب مسمار الأمان واكسر ختم الرصاص.</p></div>
-              <div class="rounded-xl border border-slate-700/70 bg-slate-950/70 p-3"><span class="text-amber-300 font-extrabold">2. وجّه (Aim)</span><p class="mt-1 text-xs text-slate-300">وجّه الفوهة إلى قاعدة اللهب وقف مع اتجاه الريح.</p></div>
+              <div class="rounded-xl border border-slate-700/70 bg-slate-950/70 p-3"><span class="text-amber-300 font-extrabold">2. وجّه (Aim)</span><p class="mt-1 text-xs text-slate-300">وجّه الفوها إلى قاعدة اللهب وقف مع اتجاه الريح.</p></div>
               <div class="rounded-xl border border-slate-700/70 bg-slate-950/70 p-3"><span class="text-amber-300 font-extrabold">3. اضغط (Squeeze)</span><p class="mt-1 text-xs text-slate-300">اضغط على مقبض التشغيل بشكل ثابت ومستمر.</p></div>
               <div class="rounded-xl border border-slate-700/70 bg-slate-950/70 p-3"><span class="text-amber-300 font-extrabold">4. حرّك (Sweep)</span><p class="mt-1 text-xs text-slate-300">امسح قاعدة النار يميناً ويساراً حتى ينطفئ تماماً.</p></div>
             </div>
@@ -604,13 +637,13 @@
             <div data-tab-panel="foam-parts" class="tab-panel space-y-2.5 text-sm text-slate-200">
               <div class="rounded-xl border border-slate-700/60 bg-slate-950/60 p-3"><strong class="text-amber-300">محلول الماء ومركز الرغوة (AFFF):</strong> يشكل السائل الرئيسي داخل الأسطوانة.</div>
               <div class="rounded-xl border border-slate-700/60 bg-slate-950/60 p-3"><strong class="text-amber-300">غاز دافع (الهواء / النيتروجين):</strong> يضغط السائل من الأعلى لإخراجه عبر أنبوب السحب.</div>
-              <div class="rounded-xl border border-slate-700/60 bg-slate-950/60 p-3"><strong class="text-amber-300">فوهة التهوية (Foam Nozzle):</strong> تمزج الهواء بالمحلول أثناء خروجه لتوليد رغوة كثيفة متماسكة.</div>
+              <div class="rounded-xl border border-slate-700/60 bg-slate-950/60 p-3"><strong class="text-amber-300">فوها التهوية (Foam Nozzle):</strong> تمزج الهواء بالمحلول أثناء خروجه لتوليد رغوة كثيفة متماسكة.</div>
               <div class="rounded-xl border border-slate-700/60 bg-slate-950/60 p-3"><strong class="text-amber-300">مقياس الضغط ومسمار الأمان:</strong> للتأكد من الجاهزية قبل الاستخدام.</div>
             </div>
 
             <div data-tab-panel="foam-mount" class="tab-panel hidden space-y-2.5 text-sm text-slate-200">
               <ul class="space-y-2 list-disc pr-5">
-                <li>فحص فتحات الهواء في الفوهة للتأكد من خلوّها التام من الانسداد.</li>
+                <li>فحص فتحات الهواء في الفوها للتأكد من خلوّها التام من الانسداد.</li>
                 <li>التأكد من وجود المؤشر في المنطقة الخضراء ومن تاريخ آخر صيانة وإعادة تعبئة.</li>
                 <li>التثبيت قرب مناطق تداول الوقود والزيوت بعيداً عن درجات التجمد أو الحرارة المفرطة.</li>
               </ul>
@@ -743,8 +776,8 @@
           <figure class="overflow-hidden rounded-xl border border-amber-500/35 bg-slate-950 shadow-lg">
             <video class="slide-video action-video" src="vid_pass_2_aim.mp4" poster="pass_2_aim.jpg" autoplay loop muted playsinline controls preload="metadata"></video>
             <figcaption class="p-3 text-center">
-              <div class="text-sm font-extrabold text-amber-300">2. وجّه الفوهة نحو القاعدة (Aim)</div>
-              <p class="mt-0.5 text-[11px] text-slate-300">وجّه الفوهة على أصل النار لا أعلى اللهب.</p>
+              <div class="text-sm font-extrabold text-amber-300">2. وجّه الفوها نحو القاعدة (Aim)</div>
+              <p class="mt-0.5 text-[11px] text-slate-300">وجّه الفوها على أصل النار لا أعلى اللهب.</p>
             
               <button type="button" data-clip-audio="vo_pass_2_aim.mp3" class="clip-vo-btn mt-2 inline-flex items-center gap-1.5 rounded-lg border border-sky-400/50 bg-sky-500/15 px-3 py-1 text-[11px] font-bold text-sky-200 transition hover:bg-sky-500/25">
                 <span>🔊</span><span>استمع لشرح هذا المقطع</span>
@@ -918,8 +951,19 @@
         });
       }
       let showSlide = function (index) {
-        currentSlide = Math.max(0, Math.min(totalSlides - 1, index));
-        panels.forEach((p, idx) => p.classList.toggle('active', idx === currentSlide));
+        const nextIdx = Math.max(0, Math.min(totalSlides - 1, index));
+        const didChange = (nextIdx !== currentSlide);
+        currentSlide = nextIdx;
+        panels.forEach((p, idx) => {
+          if (idx === currentSlide) {
+            p.classList.remove('active');
+            void p.offsetWidth;
+            p.classList.add('active');
+          } else {
+            p.classList.remove('active');
+          }
+        });
+        if (didChange && typeof showStepTransitionToast === 'function') showStepTransitionToast(currentSlide);
         pills.forEach((btn, idx) => {
           if (idx === currentSlide) {
             btn.className = 'nav-pill rounded-lg px-3 py-1.5 text-xs font-bold transition bg-slate-800 text-amber-200 border border-amber-400/80';
@@ -1050,7 +1094,7 @@
           explain: 'مطفأة CO2 لا تحتوي على مقياس ضغط؛ لذا تُفحص عبر الوزن للتأكد من سلامة الشحنة.'
         },
         {
-          q: 'عند إخماد حريق سائل وقود داخل حوض باستخدام مطفأة الرغوة، أين توجّه الفوهة؟',
+          q: 'عند إخماد حريق سائل وقود داخل حوض باستخدام مطفأة الرغوة، أين توجّه الفوها؟',
           options: ['مباشرة إلى وسط السائل المشتعل', 'إلى أعلى اللهب', 'إلى الجدار الداخلي للحاوية لتنساب الرغوة بلطف'],
           answer: 2,
           explain: 'توجيه الرغوة للجدار الداخلي يمنع تناثر الوقود المشتعل ويكوّن غطاءً عازلاً متكاملاً.'
@@ -1187,9 +1231,40 @@
         return String(m).padStart(2, '0') + ':' + String(s).padStart(2, '0');
       }
 
+      const stepToast = document.getElementById('stepToast');
+      let toastTimer = null;
+      const slideTransitionLabels = [
+        'الواجهة الرئيسية والمقارنة',
+        'الخطوة التالية: مطفأة البودرة الجافة (ABC)',
+        'الخطوة التالية: مطفأة الرغوة (AFFF)',
+        'الخطوة التالية: مطفأة ثاني أكسيد الكربون (CO2)',
+        'الخطوة التالية: الشرح العملي الفيديوي التوضيحي',
+        'الخطوة التالية: الختام والاختبار السريع'
+      ];
+      function showStepTransitionToast(idx) {
+        if (!stepToast) return;
+        const msg = slideTransitionLabels[idx];
+        if (!msg) return;
+        stepToast.textContent = '✨ ' + msg;
+        stepToast.classList.add('show');
+        if (toastTimer) clearTimeout(toastTimer);
+        toastTimer = setTimeout(() => stepToast.classList.remove('show'), 1800);
+      }
+
       function setActiveSlideVisuals(idx) {
+        const changed = (idx !== currentSlide);
         currentSlide = idx;
-        panels.forEach((p, i) => p.classList.toggle('active', i === currentSlide));
+        panels.forEach((p, i) => {
+          if (i === currentSlide) {
+            p.classList.remove('active');
+            // Restart smooth filter animation cleanly
+            void p.offsetWidth;
+            p.classList.add('active');
+          } else {
+            p.classList.remove('active');
+          }
+        });
+        if (changed) showStepTransitionToast(currentSlide);
         pills.forEach((btn, i) => {
           if (i === currentSlide) {
             btn.className = 'nav-pill rounded-lg px-3 py-1.5 text-xs font-bold transition bg-slate-800 text-amber-200 border border-amber-400/80';
