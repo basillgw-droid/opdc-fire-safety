@@ -185,6 +185,87 @@
       max-height: min(56vh, 440px);
       object-fit: contain;
     }
+    /* Glowing pulsing frame around extinguisher poster/video */
+    .poster-glow-amber {
+      border: 2px solid rgba(251, 191, 36, 0.85) !important;
+      animation: posterGlowAmber 1.8s ease-in-out infinite alternate;
+    }
+    @keyframes posterGlowAmber {
+      0% {
+        border-color: rgba(245, 158, 11, 0.55);
+        box-shadow:
+          0 0 8px rgba(245, 158, 11, 0.35),
+          0 0 18px rgba(217, 119, 6, 0.22),
+          inset 0 0 8px rgba(251, 191, 36, 0.15);
+      }
+      100% {
+        border-color: rgba(253, 224, 71, 1);
+        box-shadow:
+          0 0 16px rgba(251, 191, 36, 0.90),
+          0 0 36px rgba(245, 158, 11, 0.58),
+          0 0 56px rgba(217, 119, 6, 0.30),
+          inset 0 0 14px rgba(253, 224, 71, 0.28);
+      }
+    }
+    .poster-glow-cyan {
+      border: 2px solid rgba(34, 211, 238, 0.85) !important;
+      animation: posterGlowCyan 1.8s ease-in-out infinite alternate;
+    }
+    @keyframes posterGlowCyan {
+      0% {
+        border-color: rgba(6, 182, 212, 0.55);
+        box-shadow:
+          0 0 8px rgba(6, 182, 212, 0.38),
+          0 0 18px rgba(14, 165, 233, 0.24),
+          inset 0 0 8px rgba(34, 211, 238, 0.15);
+      }
+      100% {
+        border-color: rgba(165, 243, 252, 1);
+        box-shadow:
+          0 0 16px rgba(34, 211, 238, 0.92),
+          0 0 36px rgba(14, 165, 233, 0.60),
+          0 0 56px rgba(6, 182, 212, 0.32),
+          inset 0 0 14px rgba(165, 243, 252, 0.28);
+      }
+    }
+    .overview-poster-box {
+      transition: box-shadow 0.35s ease, border-color 0.35s ease;
+    }
+    .poster-glow-blue {
+      border: 2px solid rgba(96, 165, 250, 0.80) !important;
+      animation: posterGlowBlue 2.2s ease-in-out infinite alternate;
+    }
+    @keyframes posterGlowBlue {
+      0% {
+        border-color: rgba(59, 130, 246, 0.45);
+        box-shadow: 0 0 8px rgba(59, 130, 246, 0.28), 0 0 18px rgba(37, 99, 235, 0.18);
+      }
+      100% {
+        border-color: rgba(147, 197, 253, 1);
+        box-shadow: 0 0 14px rgba(96, 165, 250, 0.82), 0 0 30px rgba(59, 130, 246, 0.45);
+      }
+    }
+    .poster-glow-white {
+      border: 2px solid rgba(255, 255, 255, 0.88) !important;
+      animation: posterGlowWhite 1.8s ease-in-out infinite alternate;
+    }
+    @keyframes posterGlowWhite {
+      0% {
+        border-color: rgba(226, 232, 240, 0.55);
+        box-shadow:
+          0 0 8px rgba(255, 255, 255, 0.35),
+          0 0 18px rgba(226, 232, 240, 0.22),
+          inset 0 0 8px rgba(255, 255, 255, 0.14);
+      }
+      100% {
+        border-color: rgba(255, 255, 255, 1);
+        box-shadow:
+          0 0 16px rgba(255, 255, 255, 0.92),
+          0 0 36px rgba(226, 232, 240, 0.62),
+          0 0 54px rgba(248, 250, 252, 0.30),
+          inset 0 0 14px rgba(255, 255, 255, 0.26);
+      }
+    }
   </style>
 </head>
 <body class="antialiased selection:bg-amber-500/30">
@@ -284,7 +365,7 @@
       <!-- 3 Overview Cards -->
       <div class="grid gap-4 md:grid-cols-3">
         <article class="group cursor-pointer rounded-2xl border border-slate-700/80 bg-slate-900/80 p-4 transition hover:border-amber-400/70 hover:bg-slate-800/80" data-jump="1">
-          <div class="overview-poster-box mb-3 overflow-hidden rounded-xl border border-slate-700/60">
+          <div class="overview-poster-box poster-glow-white mb-3 overflow-hidden rounded-xl">
             <img src="poster_powder.jpg" alt="مطفأة البودرة الجافة" class="transition duration-500 group-hover:scale-[1.02]" />
           </div>
           <div class="flex items-center justify-between gap-2">
@@ -295,7 +376,7 @@
         </article>
 
         <article class="group cursor-pointer rounded-2xl border border-slate-700/80 bg-slate-900/80 p-4 transition hover:border-amber-400/70 hover:bg-slate-800/80" data-jump="2">
-          <div class="overview-poster-box mb-3 overflow-hidden rounded-xl border border-slate-700/60">
+          <div class="overview-poster-box poster-glow-amber mb-3 overflow-hidden rounded-xl">
             <img src="poster_foam.jpg" alt="مطفأة الرغوة AFFF" class="transition duration-500 group-hover:scale-[1.02]" />
           </div>
           <div class="flex items-center justify-between gap-2">
@@ -306,7 +387,7 @@
         </article>
 
         <article class="group cursor-pointer rounded-2xl border border-slate-700/80 bg-slate-900/80 p-4 transition hover:border-amber-400/70 hover:bg-slate-800/80" data-jump="3">
-          <div class="overview-poster-box mb-3 overflow-hidden rounded-xl border border-slate-700/60">
+          <div class="overview-poster-box poster-glow-cyan mb-3 overflow-hidden rounded-xl">
             <img src="poster_co2.jpg" alt="مطفأة CO2" class="transition duration-500 group-hover:scale-[1.02]" />
           </div>
           <div class="flex items-center justify-between gap-2">
@@ -322,7 +403,7 @@
     <section data-slide-panel="1" class="slide-panel">
       <div class="ext-layout">
         <div class="poster-col">
-          <div class="poster-video-box overflow-hidden rounded-2xl border border-amber-500/40 shadow-2xl">
+          <div class="poster-video-box poster-glow-white overflow-hidden rounded-2xl">
             <video class="slide-video" src="vid_poster_powder.mp4" poster="poster_powder.jpg" autoplay loop muted playsinline controls preload="metadata"></video>
           </div>
           <p class="mt-2 text-center text-xs text-amber-300/90">فيديو ثلاثي الأبعاد متزامن مع الشرح • يمكنك التكبير من أدوات الفيديو</p>
@@ -391,7 +472,7 @@
     <section data-slide-panel="2" class="slide-panel">
       <div class="ext-layout">
         <div class="poster-col">
-          <div class="poster-video-box overflow-hidden rounded-2xl border border-amber-500/40 shadow-2xl">
+          <div class="poster-video-box poster-glow-amber overflow-hidden rounded-2xl">
             <video class="slide-video" src="vid_poster_foam.mp4" poster="poster_foam.jpg" autoplay loop muted playsinline controls preload="metadata"></video>
           </div>
           <p class="mt-2 text-center text-xs text-amber-300/90">فيديو ثلاثي الأبعاد متزامن مع الشرح • يمكنك التكبير من أدوات الفيديو</p>
@@ -461,7 +542,7 @@
     <section data-slide-panel="3" class="slide-panel">
       <div class="ext-layout">
         <div class="poster-col">
-          <div class="poster-video-box overflow-hidden rounded-2xl border border-cyan-500/40 shadow-2xl">
+          <div class="poster-video-box poster-glow-cyan overflow-hidden rounded-2xl">
             <video class="slide-video" src="vid_poster_co2.mp4" poster="poster_co2.jpg" autoplay loop muted playsinline controls preload="metadata"></video>
           </div>
           <p class="mt-2 text-center text-xs text-cyan-300/90">فيديو ثلاثي الأبعاد متزامن مع الشرح • يمكنك التكبير من أدوات الفيديو</p>
@@ -659,8 +740,18 @@
           </button>
           <p id="quizFeedbackMsg" class="text-xs font-bold text-emerald-300"></p>
         </div>
-        <div class="mt-6 border-t border-slate-700/70 pt-4 text-center">
-          <p class="text-xs font-semibold tracking-wide text-amber-300/90" dir="ltr">Direct by Programmer Basil Naji</p>
+        <div class="mt-6 flex flex-col items-center justify-between gap-4 rounded-2xl border border-amber-500/40 bg-slate-950/70 p-4 sm:flex-row">
+          <div class="text-center sm:text-right">
+            <h3 class="text-sm font-extrabold text-amber-300">البروشور والعرض التفاعلي الكامل</h3>
+            <p class="mt-1 text-xs leading-relaxed text-slate-300">امسح رمز QR بهاتفك أو شارك الرابط مع المتدربين للوصول إلى الشرح والفيديوهات والاختبار:</p>
+            <a href="https://basillgw-droid.github.io/opdc-fire-safety/" target="_blank" rel="noopener noreferrer" class="mt-2 inline-block rounded-lg border border-sky-400/50 bg-sky-500/15 px-3 py-1 font-mono text-xs font-bold text-sky-200 transition hover:bg-sky-500/25" dir="ltr">https://basillgw-droid.github.io/opdc-fire-safety/</a>
+          </div>
+          <div class="shrink-0 rounded-xl border-2 border-amber-400/80 bg-white p-1.5 shadow-lg">
+            <img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAN4AAADeCAIAAADdBSngAAAESElEQVR42u3dMY7UQBAFUBZtRkjM/Q9GTEhsDjASWK36VTX4vXh2Z2x/VavsdvfHdV1fYJ+vTgGiCaKJaIJoIpogmiCaiCaIJqIJ3T7vfOjb9x+DP/H3r5///D2vnzk7rrPvqvrM2ZmvOvbZa6pqYkAH0UQ0QTTRoec6rDO5zvGsRz77TFXPnrvzsP+aqpoY0EE0EU0QTXTonV1YVVd41u3mnsVXnZ/ZXnv2mqqaGNBBNBFNEE106Pvd6bVz88Or/k/VbIHOI1U1QTQRTRBNRBN06H/vSavmmefuGJz91ezsdFUTRBPRBNFENOEdO/TOPjHX2+aeR3e+5T07N0DVxIAOogmiiWhCZ4c+uxL47Brsud/TeezbrqmqiQEdRBPRBNHk8T6u6/oPDqNqTbNtu5vN7simaoJoIpogmogmbOvQ9z+TrXrHPPeuelU/XnU34OwK5s6zqokBHUQT0QTR5PFuzXLPPWvOvUOd63+rjnS2+97/7aomBnQQTUQTRBMdeq4nrdqjfNv9gdl9w7d11lXfpWpiQAfRRDRBNNGhn3WynTuXVe2HXvULc2esczW5be8yqJoY0EE0EU0QTR7mcKW43Oz0qj5x9o3ys06/c87//vXlVE0M6CCaiCaIJjr0qv43twtYrmfPzXLfv/9a5xlTNTGgg2gimiCacNah57rmKrMzz99xv7PZefiqJgZ0EE1EE0QTXhy+h171V7Ork3U++962Bnvuff+qM6ZqYkAH0UQ0QTR5mMNZ7nfk1mnPdd+53jZ3V6HzjfvOmQCqJgZ0EE1EE0SThzncD72q38x9V667nJ3hnzuHZ52+Z+gY0EE0QTQRTSgSXCmuU+cM9tzT+aoj7fxM7j6DqokBHUQT0QTR5GE+q/5RblX2Ozr78f0z2Gf78aprqmpiQAfRRDRBNNGhd/a2uRXeZuXuV2y7P5A7UlUTAzqIJqIJosnDlK0U1/kMfXaV+G27jeeedM/ukK5qYkAH0UQ0QTR5mMNZ7rP7gnXeH+ic+925Il/ubkDVL1Q1MaCDaCKaIJro0Ks666rev/Pt9aqePTfDf3bOf+f77KomBnQQTUQTRJOHGd4PfVtXWHUUnXMMZuXOj6qJAR1EE9EE0eRhyvZD7/w/nao64qqZAJ13DDr3nlM1MaCDaCKaIJro0Du71FxfP7tHea5n3zbDv+p6qZoY0EE0EU0QTXhxOMt9dqW43G5i+3XuUZ67X2GWOwZ0EE1EE0QTXgyvFNfZI2/bsX32iXmus1Y1MaCDaIJoIpow26Fvc6fbrdoB7eyvZndI378bu6qJAR1EE9EE0USHvt+2nbtn39PPffvscamaGNBBNBFNEE106LmuubNL7ZyvXtXXdz5V37Zrm6qJAR1EE9EE0USHXtURv2M/fqZqBnvnbmudx65qYkAH0QTRRDThyK213EHVBNFENEE0EU0QTUQTRBNEE9EE0eQB/gAulRmuNYlNngAAAABJRU5ErkJggg==" alt="رمز QR لفتح البروشور التفاعلي" class="block h-28 w-28 object-contain" />
+          </div>
+        </div>
+        <div class="mt-5 border-t border-slate-700/70 pt-4 text-center">
+          <p class="text-xs font-semibold tracking-wide text-sky-300" dir="ltr">Direct by Programmer Basil Naji</p>
         </div>
       </div>
     </section>
@@ -950,7 +1041,7 @@
 
       // Exact timeline synced to voiceover.mp3 (237s)
       // Slide 4 (practical clips gallery) uses its own dedicated per-video voiceovers
-      const slideTimestamps = [0, 26, 100, 160, null, 227];
+      const slideTimestamps = [0, 26, 100, 160, null, 'closing'];
 
       const chapterCues = [
         { t: 0,   slide: 0, tab: null,           label: 'المقدمة والمقارنة' },
@@ -963,7 +1054,7 @@
         { t: 160, slide: 3, tab: 'co2-parts',    label: 'CO2: التشريح' },
         { t: 185, slide: 3, tab: 'co2-check',    label: 'CO2: الفحص بالوزن' },
         { t: 205, slide: 3, tab: 'co2-use',      label: 'CO2: الاستخدام الآمن' },
-        { t: 227, slide: 5, tab: null,           label: 'الختام والاختبار السريع' }
+        { t: 227, slide: 4, tab: null,           label: 'الشرح العملي الفيديوي' }
       ];
 
       function activateSubTab(tabTarget) {
@@ -1011,6 +1102,8 @@
         syncSlideVideos();
       }
 
+      let practicalAutoTriggered = false;
+
       function updateAudioUI() {
         const dur = narratorAudio.duration || 237;
         const cur = narratorAudio.currentTime || 0;
@@ -1022,11 +1115,21 @@
         const cue = cueForTime(cur);
         if (chapterCue && cue) chapterCue.textContent = cue.label;
 
-        if (syncToggle.checked && !narratorAudio.paused && cue) {
-          if (cue.slide !== currentSlide) {
+        if (syncToggle.checked && !narratorAudio.paused) {
+          // After CO2 explanation finishes (at ~226.5s), transition to Practical Video Walkthrough instead of jumping straight to closing!
+          if (cur >= 226.5 && !practicalAutoTriggered) {
+            practicalAutoTriggered = true;
+            narratorAudio.pause();
+            setPlayingState(false);
+            setActiveSlideVisuals(4);
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+            startFullPracticalWalkthrough(true);
+            return;
+          }
+          if (cue && cue.slide !== currentSlide) {
             setActiveSlideVisuals(cue.slide);
           }
-          if (cue.tab) activateSubTab(cue.tab);
+          if (cue && cue.tab) activateSubTab(cue.tab);
         }
       }
 
@@ -1070,14 +1173,22 @@
         if (!syncToggle.checked) return;
         const target = slideTimestamps[idx];
         if (target === null || target === undefined) {
-          // On Slide 4 (practical clips), pause main narrator so per-video voices are crystal clear
           if (!narratorAudio.paused) {
             narratorAudio.pause();
             setPlayingState(false);
           }
-          if (chapterCue) chapterCue.textContent = 'المشاهد العملية (صوت مستقل لكل مقطع)';
+          if (chapterCue) chapterCue.textContent = 'الشرح العملي الفيديوي (صوت لكل مقطع)';
           return;
         }
+        if (target === 'closing') {
+          if (!narratorAudio.paused) {
+            narratorAudio.pause();
+            setPlayingState(false);
+          }
+          if (chapterCue) chapterCue.textContent = 'الختام والاختبار السريع';
+          return;
+        }
+        practicalAutoTriggered = false;
         narratorAudio.currentTime = target;
         const cue = cueForTime(target);
         if (cue && cue.tab) activateSubTab(cue.tab);
@@ -1097,11 +1208,16 @@
       narratorAudio.addEventListener('loadedmetadata', updateAudioUI);
       narratorAudio.addEventListener('ended', () => {
         setPlayingState(false);
-        origShowSlide(5);
+        if (!practicalAutoTriggered) {
+          practicalAutoTriggered = true;
+          setActiveSlideVisuals(4);
+          startFullPracticalWalkthrough(true);
+        }
       });
 
       audioSeek.addEventListener('input', () => {
         stopClipSequenceAndAudio();
+        practicalAutoTriggered = false;
         narratorAudio.currentTime = Number(audioSeek.value);
         const cue = cueForTime(narratorAudio.currentTime);
         if (syncToggle.checked && cue) {
@@ -1142,11 +1258,12 @@
         if (e.code === 'Space') { e.preventDefault(); toggleAudio(); }
       });
 
-      // === Per-video short Iraqi Arabic voiceover controller + Sequential Play ===
+      // === Per-video short Iraqi Arabic voiceover controller + Guided Full Practical Flow ===
       const clipAudio = new Audio();
       let activeClipBtn = null;
       let sequentialMode = false;
       let sequentialQueue = [];
+      let sequencePhase = 'idle'; // 'idle' | 'intro' | 'clips' | 'closing'
 
       function resetClipBtns() {
         document.querySelectorAll('.clip-vo-btn').forEach(b => {
@@ -1189,12 +1306,8 @@
         clipAudio.play().catch(() => {});
       }
 
-      function playSequentialClips() {
+      function startFullPracticalWalkthrough(withIntroAndClosing = true) {
         const seqBtn = document.getElementById('playPracticalWithAudioBtn');
-        if (sequentialMode) {
-          stopClipSequenceAndAudio();
-          return;
-        }
         const slide4 = document.querySelector('[data-slide-panel="4"]');
         if (!slide4) return;
         if (!narratorAudio.paused) {
@@ -1205,8 +1318,30 @@
         if (!sequentialQueue.length) return;
         sequentialMode = true;
         if (seqBtn) seqBtn.textContent = '⏸ إيقاف العرض المتتابع';
-        const first = sequentialQueue.shift();
-        playClipByButton(first, true);
+
+        if (withIntroAndClosing) {
+          sequencePhase = 'intro';
+          if (chapterCue) chapterCue.textContent = 'مقدمة الشرح العملي الفيديوي';
+          clipAudio.src = 'vo_practical_intro.mp3';
+          clipAudio.currentTime = 0;
+          clipAudio.play().catch(() => {
+            // Fallback if browser blocks autoplay: still queue clips
+            sequencePhase = 'clips';
+          });
+        } else {
+          sequencePhase = 'clips';
+          const first = sequentialQueue.shift();
+          playClipByButton(first, true);
+        }
+      }
+
+      function playSequentialClips() {
+        if (sequentialMode) {
+          stopClipSequenceAndAudio();
+          sequencePhase = 'idle';
+          return;
+        }
+        startFullPracticalWalkthrough(true);
       }
 
       const playPracticalWithAudioBtn = document.getElementById('playPracticalWithAudioBtn');
@@ -1218,17 +1353,43 @@
         btn.addEventListener('click', () => {
           const wasSame = (activeClipBtn === btn && !clipAudio.paused);
           stopClipSequenceAndAudio();
+          sequencePhase = 'idle';
           if (wasSame) return;
           playClipByButton(btn, false);
         });
       });
 
       clipAudio.addEventListener('ended', () => {
-        if (sequentialMode && sequentialQueue.length > 0) {
-          const nextBtn = sequentialQueue.shift();
-          playClipByButton(nextBtn, true);
+        if (sequentialMode && sequencePhase === 'intro') {
+          sequencePhase = 'clips';
+          if (chapterCue) chapterCue.textContent = 'تشغيل المقاطع العملية بالتتابع';
+          const first = sequentialQueue.shift();
+          playClipByButton(first, true);
           return;
         }
+        if (sequentialMode && sequencePhase === 'clips') {
+          if (sequentialQueue.length > 0) {
+            const nextBtn = sequentialQueue.shift();
+            playClipByButton(nextBtn, true);
+            return;
+          }
+          // After the 6th practical clip finishes, move to Slide 5 (Quiz/Closing) & play the closing narration!
+          sequencePhase = 'closing';
+          resetClipBtns();
+          document.querySelectorAll('.clip-card-active').forEach(el => el.classList.remove('clip-card-active'));
+          activeClipBtn = null;
+          setActiveSlideVisuals(5);
+          window.scrollTo({ top: 0, behavior: 'smooth' });
+          if (chapterCue) chapterCue.textContent = 'الختام والتواصل مع شعبة السلامة';
+          clipAudio.src = 'vo_closing.mp3';
+          clipAudio.currentTime = 0;
+          clipAudio.play().catch(() => {
+            stopClipSequenceAndAudio();
+            sequencePhase = 'idle';
+          });
+          return;
+        }
+        sequencePhase = 'idle';
         stopClipSequenceAndAudio();
       });
 
