@@ -270,36 +270,98 @@
           inset 0 0 14px rgba(255, 255, 255, 0.26);
       }
     }
-    /* Dedicated Fullscreen Mode (Projector / Training Hall) — fit cleanly with zero scroll */
+    /* Dedicated Fullscreen Mode (Projector / Training Hall) — BOTH videos + explanation fit with ZERO scroll */
+    :fullscreen header > div {
+      padding-top: 0.3rem !important;
+      padding-bottom: 0.3rem !important;
+    }
+    :fullscreen header img[alt="شعار OPDC"] {
+      height: 2.25rem;
+      width: 2.25rem;
+    }
     :fullscreen main {
       max-width: 100%;
-      padding: 0.75rem 1.5rem 1rem;
+      padding: 0.5rem 1.25rem 0.5rem;
     }
+    :fullscreen footer {
+      margin-top: 0.25rem;
+    }
+    :fullscreen footer > div {
+      padding-top: 0.4rem !important;
+      padding-bottom: 0.4rem !important;
+    }
+    /* Slide 0 (Home) fits fully */
     :fullscreen [data-slide-panel="0"] .overview-poster-box {
-      height: clamp(250px, calc(100vh - 320px), 520px);
+      height: clamp(240px, calc(100vh - 295px), 520px);
     }
     :fullscreen [data-slide-panel="0"] article {
-      padding: 0.85rem;
+      padding: 0.7rem;
     }
+    /* Slides 1, 2, 3: Extinguisher + Worker Video + Explanation side-by-side in ONE viewport */
     :fullscreen .ext-layout {
-      grid-template-columns: minmax(280px, min(360px, 32vw)) minmax(0, 1fr);
-      gap: 1.5rem;
+      grid-template-columns: auto minmax(0, 1fr);
+      gap: 1.15rem;
+      align-items: start;
+      min-height: calc(100vh - 165px);
     }
     :fullscreen .poster-col {
-      max-width: min(360px, 32vw);
+      position: static;
+      width: auto;
+      max-width: none;
+      margin: 0;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
     }
     :fullscreen .poster-video-box {
-      max-height: calc(100vh - 185px);
+      height: clamp(320px, calc(100vh - 205px), 760px);
       width: auto;
-      margin: 0 auto;
+      aspect-ratio: 9 / 16;
+      max-width: 34vw;
+      padding: 0;
+      margin: 0;
     }
     :fullscreen .poster-video-box video {
       width: 100%;
       height: 100%;
       object-fit: contain;
     }
-    :fullscreen video.action-video {
-      max-height: calc(100vh - 330px);
+    :fullscreen .poster-col > p {
+      margin-top: 0.3rem;
+      font-size: 0.68rem;
+    }
+    :fullscreen .ext-layout > div:last-child {
+      gap: 0.55rem !important;
+      max-height: calc(100vh - 175px);
+      overflow-y: auto;
+    }
+    :fullscreen .ext-layout > div:last-child > div {
+      padding: 0.6rem 0.85rem !important;
+    }
+    :fullscreen .ext-layout > div:last-child > div.overflow-hidden {
+      padding: 0 !important;
+    }
+    :fullscreen .ext-layout h2 {
+      font-size: 1.2rem !important;
+      line-height: 1.25 !important;
+    }
+    :fullscreen .ext-layout p {
+      font-size: 0.78rem !important;
+      line-height: 1.4 !important;
+      margin-top: 0.2rem !important;
+    }
+    :fullscreen .ext-layout .tab-panel > div,
+    :fullscreen .ext-layout .tab-panel li {
+      padding: 0.45rem 0.65rem !important;
+      font-size: 0.76rem !important;
+      line-height: 1.35 !important;
+    }
+    :fullscreen .ext-layout video.action-video {
+      width: 100%;
+      height: auto;
+      max-height: clamp(190px, calc(100vh - 420px), 440px);
+      object-fit: contain;
+      background: #060b14;
     }
   </style>
 </head>
