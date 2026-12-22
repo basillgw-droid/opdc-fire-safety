@@ -99,34 +99,47 @@
     *, *::before, *::after {
       box-sizing: border-box;
     }
+    .ext-layout {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 1.25rem;
+      align-items: start;
+    }
+    @media (min-width: 1024px) {
+      .ext-layout {
+        grid-template-columns: minmax(260px, 315px) minmax(0, 1fr);
+      }
+    }
     .poster-col {
       align-self: start;
       width: 100%;
+      max-width: 315px;
+      margin: 0 auto;
     }
     @media (min-width: 1024px) {
       .poster-col {
         position: sticky;
         top: 12px;
+        margin: 0;
       }
     }
     .poster-video-box {
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      background: radial-gradient(circle at center, #132032 0%, #060b14 100%);
+      position: relative;
       width: 100%;
-      padding: 0.5rem;
+      aspect-ratio: 9 / 16;
+      padding: 0;
+      margin: 0;
+      overflow: hidden;
       border-radius: 1rem;
+      background: #060b14;
     }
     .poster-video-box video {
       display: block;
-      width: auto;
-      height: auto;
-      max-width: 100%;
-      max-height: clamp(320px, calc(100vh - 190px), 640px);
+      width: 100%;
+      height: 100%;
       object-fit: contain;
-      border-radius: 0.75rem;
       background: #060b14;
+      border-radius: 0;
     }
     .action-video-box {
       background: #060b14;
@@ -140,7 +153,7 @@
       display: block;
       width: 100%;
       height: auto;
-      max-height: clamp(220px, 56vh, 440px);
+      max-height: clamp(240px, 52vh, 420px);
       object-fit: contain;
       background: #060b14;
       scroll-margin-top: 16px;
@@ -307,16 +320,16 @@
 
     <!-- SLIDE 1: Dry Powder (ABC) -->
     <section data-slide-panel="1" class="slide-panel">
-      <div class="grid gap-6 lg:grid-cols-12">
-        <div class="poster-col lg:col-span-5 lg:self-start">
+      <div class="ext-layout">
+        <div class="poster-col">
           <div class="poster-video-box overflow-hidden rounded-2xl border border-amber-500/40 shadow-2xl">
             <video class="slide-video" src="vid_poster_powder.mp4" poster="poster_powder.jpg" autoplay loop muted playsinline controls preload="metadata"></video>
           </div>
           <p class="mt-2 text-center text-xs text-amber-300/90">فيديو ثلاثي الأبعاد متزامن مع الشرح • يمكنك التكبير من أدوات الفيديو</p>
         </div>
 
-        <div class="lg:col-span-7 flex flex-col gap-4">
-          <div class="rounded-2xl border border-slate-700/80 bg-slate-900/80 p-5">
+        <div class="flex flex-col gap-4 min-w-0">
+          <div class="rounded-2xl border border-slate-700/80 bg-slate-900/80 px-4 py-3.5">
             <div class="flex flex-wrap items-center justify-between gap-2">
               <h2 class="text-2xl font-extrabold text-white">مطفأة البودرة الجافة (ABC)</h2>
               <span class="rounded-full border border-blue-400/40 bg-blue-500/15 px-3 py-1 text-xs font-bold text-blue-300">متعددة الاستخدامات</span>
@@ -324,6 +337,14 @@
             <p class="mt-2 text-sm leading-relaxed text-slate-300">
               خط الدفاع الأول في مواقع العمل والمستودعات. تكسر التفاعل الكيميائي للهب وتعزل الوقود، ومناسبة لحرائق المواد الصلبة (A) والسوائل النفطية (B) والغازات (C) والتجهيزات الكهربائية ضمن الحدود الآمنة.
             </p>
+          </div>
+
+          <div class="overflow-hidden rounded-2xl border border-amber-500/40 bg-slate-900/90 shadow-lg">
+            <div class="flex items-center justify-between border-b border-slate-800 px-4 py-2 text-xs font-bold text-amber-300">
+              <span>مشهد تطبيقي: استخدام مطفأة البودرة الجافة (ABC)</span>
+              <button type="button" data-clip-audio="vo_pass_2_aim.mp3" class="clip-vo-btn inline-flex items-center gap-1 rounded-md border border-sky-400/50 bg-sky-500/15 px-2.5 py-0.5 text-[11px] font-bold text-sky-200 transition hover:bg-sky-500/25">🔊 استمع</button>
+            </div>
+            <video class="slide-video action-video" src="vid_pass_2_aim.mp4" poster="pass_2_aim.jpg" autoplay loop muted playsinline controls preload="metadata"></video>
           </div>
 
           <!-- Interactive sub-tabs -->
@@ -358,13 +379,7 @@
             </div>
           </div>
 
-          <div class="overflow-hidden rounded-2xl border border-amber-500/40 bg-slate-900/90 shadow-lg">
-            <div class="flex items-center justify-between border-b border-slate-800 px-4 py-2 text-xs font-bold text-amber-300">
-              <span>مشهد تطبيقي: استخدام مطفأة البودرة الجافة (ABC)</span>
-              <button type="button" data-clip-audio="vo_pass_2_aim.mp3" class="clip-vo-btn inline-flex items-center gap-1 rounded-md border border-sky-400/50 bg-sky-500/15 px-2.5 py-0.5 text-[11px] font-bold text-sky-200 transition hover:bg-sky-500/25">🔊 استمع</button>
-            </div>
-            <video class="slide-video action-video" src="vid_pass_2_aim.mp4" poster="pass_2_aim.jpg" autoplay loop muted playsinline controls preload="metadata"></video>
-          </div>
+          
           <div class="rounded-2xl border border-amber-500/40 bg-amber-500/10 p-4 text-xs leading-relaxed text-amber-100">
             <strong>ملاحظة فنية:</strong> تترك البودرة بقايا كيميائية قد تتلف اللوحات الإلكترونية الدقيقة، لذا يُفضّل استخدام مطفأة CO2 في غرف السيطرة والخوادم متى ما توفرت.
           </div>
@@ -374,16 +389,16 @@
 
     <!-- SLIDE 2: Foam (AFFF) -->
     <section data-slide-panel="2" class="slide-panel">
-      <div class="grid gap-6 lg:grid-cols-12">
-        <div class="poster-col lg:col-span-5 lg:self-start">
+      <div class="ext-layout">
+        <div class="poster-col">
           <div class="poster-video-box overflow-hidden rounded-2xl border border-amber-500/40 shadow-2xl">
             <video class="slide-video" src="vid_poster_foam.mp4" poster="poster_foam.jpg" autoplay loop muted playsinline controls preload="metadata"></video>
           </div>
           <p class="mt-2 text-center text-xs text-amber-300/90">فيديو ثلاثي الأبعاد متزامن مع الشرح • يمكنك التكبير من أدوات الفيديو</p>
         </div>
 
-        <div class="lg:col-span-7 flex flex-col gap-4">
-          <div class="rounded-2xl border border-slate-700/80 bg-slate-900/80 p-5">
+        <div class="flex flex-col gap-4 min-w-0">
+          <div class="rounded-2xl border border-slate-700/80 bg-slate-900/80 px-4 py-3.5">
             <div class="flex flex-wrap items-center justify-between gap-2">
               <h2 class="text-2xl font-extrabold text-white">مطفأة الرغوة (AFFF)</h2>
               <span class="rounded-full border border-amber-400/40 bg-amber-500/15 px-3 py-1 text-xs font-bold text-amber-200">مثالية للوقود والزيوت</span>
@@ -391,6 +406,14 @@
             <p class="mt-2 text-sm leading-relaxed text-slate-300">
               الخيار الأساسي في مستودعات الوقود ومنصات التحميل ومحطات التعبئة. تشكّل طبقة رغوية عازلة فوق سطح السائل المشتعل تمنع وصول الأكسجين وتبرّد المنطقة لمنع عودة الاشتعال.
             </p>
+          </div>
+
+          <div class="overflow-hidden rounded-2xl border border-amber-500/40 bg-slate-900/90 shadow-lg">
+            <div class="flex items-center justify-between border-b border-slate-800 px-4 py-2 text-xs font-bold text-amber-300">
+              <span>مشهد تطبيقي: استخدام مطفأة الرغوة (AFFF)</span>
+              <button type="button" data-clip-audio="vo_scene_foam.mp3" class="clip-vo-btn inline-flex items-center gap-1 rounded-md border border-sky-400/50 bg-sky-500/15 px-2.5 py-0.5 text-[11px] font-bold text-sky-200 transition hover:bg-sky-500/25">🔊 استمع</button>
+            </div>
+            <video class="slide-video action-video" src="vid_scene_foam.mp4" poster="scene_foam.jpg" autoplay loop muted playsinline controls preload="metadata"></video>
           </div>
 
           <div class="rounded-2xl border border-slate-700/80 bg-slate-900/80 p-5 flex-1">
@@ -426,13 +449,7 @@
             </div>
           </div>
 
-          <div class="overflow-hidden rounded-2xl border border-amber-500/40 bg-slate-900/90 shadow-lg">
-            <div class="flex items-center justify-between border-b border-slate-800 px-4 py-2 text-xs font-bold text-amber-300">
-              <span>مشهد تطبيقي: استخدام مطفأة الرغوة (AFFF)</span>
-              <button type="button" data-clip-audio="vo_scene_foam.mp3" class="clip-vo-btn inline-flex items-center gap-1 rounded-md border border-sky-400/50 bg-sky-500/15 px-2.5 py-0.5 text-[11px] font-bold text-sky-200 transition hover:bg-sky-500/25">🔊 استمع</button>
-            </div>
-            <video class="slide-video action-video" src="vid_scene_foam.mp4" poster="scene_foam.jpg" autoplay loop muted playsinline controls preload="metadata"></video>
-          </div>
+          
           <div class="rounded-2xl border border-red-500/60 bg-red-500/15 p-4 text-xs leading-relaxed text-red-100">
             <strong>تحذير سلامة حاسم:</strong> يُمنع منعاً باتاً استخدام مطفأة الرغوة على الأجهزة أو اللوحات الكهربائية الموصولة بالتيار لأنها تحتوي على الماء وتسبب خطر الصعق الكهربائي.
           </div>
@@ -442,16 +459,16 @@
 
     <!-- SLIDE 3: CO2 -->
     <section data-slide-panel="3" class="slide-panel">
-      <div class="grid gap-6 lg:grid-cols-12">
-        <div class="poster-col lg:col-span-5 lg:self-start">
+      <div class="ext-layout">
+        <div class="poster-col">
           <div class="poster-video-box overflow-hidden rounded-2xl border border-cyan-500/40 shadow-2xl">
             <video class="slide-video" src="vid_poster_co2.mp4" poster="poster_co2.jpg" autoplay loop muted playsinline controls preload="metadata"></video>
           </div>
           <p class="mt-2 text-center text-xs text-cyan-300/90">فيديو ثلاثي الأبعاد متزامن مع الشرح • يمكنك التكبير من أدوات الفيديو</p>
         </div>
 
-        <div class="lg:col-span-7 flex flex-col gap-4">
-          <div class="rounded-2xl border border-slate-700/80 bg-slate-900/80 p-5">
+        <div class="flex flex-col gap-4 min-w-0">
+          <div class="rounded-2xl border border-slate-700/80 bg-slate-900/80 px-4 py-3.5">
             <div class="flex flex-wrap items-center justify-between gap-2">
               <h2 class="text-2xl font-extrabold text-white">مطفأة ثاني أكسيد الكربون (CO2)</h2>
               <span class="rounded-full border border-slate-400/40 bg-slate-500/20 px-3 py-1 text-xs font-bold text-slate-200">نظيفة بدون بقايا</span>
@@ -459,6 +476,14 @@
             <p class="mt-2 text-sm leading-relaxed text-slate-300">
               مخصصة لغرف السيطرة واللوحات الكهربائية والمولدات والأجهزة الإلكترونية الحساسة. تزيح الأكسجين وتبرّد الحريق دون ترك أي بقايا تتلف التجهيزات.
             </p>
+          </div>
+
+          <div class="overflow-hidden rounded-2xl border border-cyan-500/40 bg-slate-900/90 shadow-lg">
+            <div class="flex items-center justify-between border-b border-slate-800 px-4 py-2 text-xs font-bold text-cyan-300">
+              <span>مشهد تطبيقي: استخدام مطفأة CO2 للكهرباء</span>
+              <button type="button" data-clip-audio="vo_scene_co2.mp3" class="clip-vo-btn inline-flex items-center gap-1 rounded-md border border-sky-400/50 bg-sky-500/15 px-2.5 py-0.5 text-[11px] font-bold text-sky-200 transition hover:bg-sky-500/25">🔊 استمع</button>
+            </div>
+            <video class="slide-video action-video" src="vid_scene_co2.mp4" poster="scene_co2.jpg" autoplay loop muted playsinline controls preload="metadata"></video>
           </div>
 
           <div class="rounded-2xl border border-slate-700/80 bg-slate-900/80 p-5 flex-1">
@@ -492,13 +517,7 @@
             </div>
           </div>
 
-          <div class="overflow-hidden rounded-2xl border border-cyan-500/40 bg-slate-900/90 shadow-lg">
-            <div class="flex items-center justify-between border-b border-slate-800 px-4 py-2 text-xs font-bold text-cyan-300">
-              <span>مشهد تطبيقي: استخدام مطفأة CO2 للكهرباء</span>
-              <button type="button" data-clip-audio="vo_scene_co2.mp3" class="clip-vo-btn inline-flex items-center gap-1 rounded-md border border-sky-400/50 bg-sky-500/15 px-2.5 py-0.5 text-[11px] font-bold text-sky-200 transition hover:bg-sky-500/25">🔊 استمع</button>
-            </div>
-            <video class="slide-video action-video" src="vid_scene_co2.mp4" poster="scene_co2.jpg" autoplay loop muted playsinline controls preload="metadata"></video>
-          </div>
+          
           <div class="rounded-2xl border border-cyan-500/50 bg-cyan-500/10 p-4 text-xs leading-relaxed text-cyan-100">
             <strong>تحذير خطر الصقيع والاختناق:</strong> تنخفض حرارة البوق بشدة أثناء التفريغ وقد تسبب عضة صقيع عند اللمس المباشر، كما أن غاز CO2 يزيح الأكسجين في المساحات المغلقة.
           </div>
